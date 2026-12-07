@@ -56,6 +56,11 @@ NeuralNetworkMachineLearningRudesheim class >> Soil [
 ]
 
 { #category : 'namespace' }
+NeuralNetworkMachineLearningRudesheim class >> StepFunction [
+	^ StepFunctionNeuralNetworkMachineLearningRudesheim.
+]
+
+{ #category : 'namespace' }
 NeuralNetworkMachineLearningRudesheim class >> TensorLayout [
 	^ TensorLayoutNeuralNetworkMachineLearningRudesheim.
 ]

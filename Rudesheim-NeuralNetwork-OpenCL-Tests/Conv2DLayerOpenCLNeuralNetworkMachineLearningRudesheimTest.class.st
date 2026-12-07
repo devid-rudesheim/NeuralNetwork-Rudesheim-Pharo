@@ -360,7 +360,11 @@ Conv2DLayerOpenCLNeuralNetworkMachineLearningRudesheimTest >> testWithUpdatedWei
 	updated :=
 		layer
 			withUpdatedWeightsRows:	gradientLayer
-			learningRate:	0.1.
+			stepFunction:
+		(
+			Rudesheim MachineLearning NeuralNetwork StepFunction SGD
+				learningRate:	0.1
+		).
 
 	"left - rate*right, same SGD shape as LinearTransformLayerOpenCL"
 	updated weights

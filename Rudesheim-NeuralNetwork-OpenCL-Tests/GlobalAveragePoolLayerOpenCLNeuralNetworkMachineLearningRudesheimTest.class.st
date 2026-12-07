@@ -95,7 +95,11 @@ GlobalAveragePoolLayerOpenCLNeuralNetworkMachineLearningRudesheimTest >> testWit
 		(
 			layer
 				withUpdatedWeightsRows:	nil
-				learningRate:	0.01
+				stepFunction:
+				(
+					Rudesheim MachineLearning NeuralNetwork StepFunction SGD
+						learningRate:	0.01
+				)
 		)
 		equals:	layer.
 ]

@@ -337,14 +337,16 @@ BatchNormalizationLayerOpenCLNeuralNetworkMachineLearningRudesheim >> shift [
 
 { #category : 'converting' }
 BatchNormalizationLayerOpenCLNeuralNetworkMachineLearningRudesheim >> withUpdatedWeightsRows: aTBatchNormalizationLayerNeuralNetworkMachineLearningRudesheim
-learningRate: aRateFloat [
+stepFunction: aTStepFunctionNeuralNetworkMachineLearningRudesheim [
 	|
 		adjust
 	|
 
 	adjust :=
 	[ :left :right |
-		left - ( aRateFloat * right ).
+		aTStepFunctionNeuralNetworkMachineLearningRudesheim
+			valueFrom:	left
+			gradient:	right.
 	].
 
 	^ self species

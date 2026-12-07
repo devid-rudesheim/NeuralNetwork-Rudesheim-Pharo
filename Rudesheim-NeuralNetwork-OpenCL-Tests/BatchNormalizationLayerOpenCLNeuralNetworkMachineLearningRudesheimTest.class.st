@@ -108,7 +108,11 @@ BatchNormalizationLayerOpenCLNeuralNetworkMachineLearningRudesheimTest >> testWi
 	updated :=
 		self defaultLayer
 			withUpdatedWeightsRows:	gradientLayer
-			learningRate:	0.1.
+			stepFunction:
+		(
+			Rudesheim MachineLearning NeuralNetwork StepFunction SGD
+				learningRate:	0.1
+		).
 
 	"left - rate*right, same SGD shape as LinearTransformLayerOpenCL. Compared
 	with closeTo:precision: rather than equals: since the OpenCL kernel

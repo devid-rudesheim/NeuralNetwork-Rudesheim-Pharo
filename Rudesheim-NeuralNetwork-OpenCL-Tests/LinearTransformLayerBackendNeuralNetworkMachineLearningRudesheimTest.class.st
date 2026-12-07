@@ -124,7 +124,11 @@ LinearTransformLayerBackendNeuralNetworkMachineLearningRudesheimTest >> testWith
 	updated :=
 		self layer
 			withUpdatedWeightsRows:	gradientLayer
-			learningRate:	0.1.
+			stepFunction:
+		(
+			Rudesheim MachineLearning NeuralNetwork StepFunction SGD
+				learningRate:	0.1
+		).
 
 	updated weightsRows
 		with:	self layer weightsRows

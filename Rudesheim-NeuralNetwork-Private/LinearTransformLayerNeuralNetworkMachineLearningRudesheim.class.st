@@ -130,14 +130,16 @@ LinearTransformLayerNeuralNetworkMachineLearningRudesheim >> weightsRows [
 
 { #category : 'converting' }
 LinearTransformLayerNeuralNetworkMachineLearningRudesheim >> withUpdatedWeightsRows: aTLinearTransformLayerNeuralNetworkMachineLearningRudesheim
-learningRate: aRateFloat [
+stepFunction: aTStepFunctionNeuralNetworkMachineLearningRudesheim [
 	|
 		adjust
 	|
 
 	adjust :=
 	[ :left :right |
-		left - ( aRateFloat * right ).
+		aTStepFunctionNeuralNetworkMachineLearningRudesheim
+			valueFrom:	left
+			gradient:	right.
 	].
 
 	^ self species

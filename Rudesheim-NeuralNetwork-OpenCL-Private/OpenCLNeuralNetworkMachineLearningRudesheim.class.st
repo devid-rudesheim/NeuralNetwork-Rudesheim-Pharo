@@ -836,6 +836,79 @@ kernel void BatchNormalizationParamGradient
 '.
 ]
 
+{ #category : 'training' }
+OpenCLNeuralNetworkMachineLearningRudesheim class >> newBufferSteppedBy: aStepFunction
+weights: aWeightsBuffer
+gradients: aGradientsBuffer
+count: aCountInteger [
+	"Answers a NEW float buffer holding x - step( x, d ) for every element, computed on the
+	device from aWeightsBuffer (x) and aGradientsBuffer (d); neither argument is modified or
+	released, and nothing is read back to the host. The caller owns the answered buffer.
+	The kernel comes from the StepFunction (see StepKernelSourceOpenCLNeuralNetworkMachineLearningRudesheim)
+	as its own program, cached by source text, so only a new formula compiles anything."
+	|
+		extraArguments
+		program
+		kernel
+		steppedBuffer
+	|
+
+	extraArguments := aStepFunction arguments.
+
+	program :=
+		self context
+			cachedCLProgramFor:	self devices
+			fromSources:
+			{
+				StepKernelSourceOpenCLNeuralNetworkMachineLearningRudesheim
+					sourceFor:	aStepFunction
+			}
+			withOptions:	''.
+
+	kernel :=
+		self context
+			cachedCLKernelAt:	aStepFunction kernelName
+			ofProgram:	program
+			withParameterTypes:
+			(
+				{
+					TFBasicType pointer.
+					TFBasicType pointer.
+					TFBasicType pointer.
+					TFBasicType uint
+				}
+					,
+					( extraArguments collect: #parameterType )
+			).
+
+	steppedBuffer :=
+		self context
+			newCLBufferForElementCount:	aCountInteger
+			elementType:	TFBasicType float.
+
+	self commandQueue
+		enqueueKernelAndWait:	kernel
+		forNDRange:
+		{
+			{
+				aCountInteger
+			}
+		}
+		withArguments:
+		(
+			{
+				aWeightsBuffer.
+				aGradientsBuffer.
+				steppedBuffer.
+				aCountInteger
+			}
+				,
+				( extraArguments collect: #value )
+		).
+
+	^ steppedBuffer.
+]
+
 { #category : 'accessing' }
 OpenCLNeuralNetworkMachineLearningRudesheim class >> program [
 	^ self context

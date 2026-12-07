@@ -444,14 +444,16 @@ Conv2DLayerOpenCLNeuralNetworkMachineLearningRudesheim >> weights [
 
 { #category : 'converting' }
 Conv2DLayerOpenCLNeuralNetworkMachineLearningRudesheim >> withUpdatedWeightsRows: aConv2DLayerOpenCLNeuralNetworkMachineLearningRudesheim
-learningRate: aRateFloat [
+stepFunction: aTStepFunctionNeuralNetworkMachineLearningRudesheim [
 	|
 		adjust
 	|
 
 	adjust :=
 	[ :left :right |
-		left - ( aRateFloat * right ).
+		aTStepFunctionNeuralNetworkMachineLearningRudesheim
+			valueFrom:	left
+			gradient:	right.
 	].
 
 	^ self species

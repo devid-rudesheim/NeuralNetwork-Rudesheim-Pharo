@@ -142,7 +142,11 @@ LinearTransformLayerOpenCLNeuralNetworkMachineLearningRudesheimTest >> testWithU
 	oclUpdated :=
 		self basicTarget
 			withUpdatedWeightsRows:	gradientLayer
-			learningRate:	0.1.
+			stepFunction:
+		(
+			Rudesheim MachineLearning NeuralNetwork StepFunction SGD
+				learningRate:	0.1
+		).
 
 	pureUpdated :=
 		self pureTarget
@@ -152,7 +156,118 @@ LinearTransformLayerOpenCLNeuralNetworkMachineLearningRudesheimTest >> testWithU
 					weightsRows:	#( #(0.01 -0.02 0.03) #(0.04 0.05 -0.06) )
 					biases:	#( 0.01 -0.02 )
 			)
-			learningRate:	0.1.
+			stepFunction:
+		(
+			Rudesheim MachineLearning NeuralNetwork StepFunction SGD
+				learningRate:	0.1
+		).
+
+	oclUpdated weightsRows
+		with:	pureUpdated weightsRows
+		do:
+		[ :oclRow :pureRow |
+			oclRow
+				with:	pureRow
+				do:
+				[ :left :right |
+					self
+						assert:	left
+						closeTo:	right
+						precision:	0.0001.
+				].
+		].
+
+	oclUpdated biases
+		with:	pureUpdated biases
+		do:
+		[ :left :right |
+			self
+				assert:	left
+				closeTo:	right
+				precision:	0.0001.
+		].
+]
+
+{ #category : 'tests' }
+LinearTransformLayerOpenCLNeuralNetworkMachineLearningRudesheimTest >> testWithUpdatedWeightsRowsStepFunctionLeavesSourceLayersUnchanged [
+	|
+		gradientLayer
+		updated
+	|
+
+	gradientLayer :=
+		self targetClass
+			weightsRows:	#( #(0.01 -0.02 0.03) #(0.04 0.05 -0.06) )
+			biases:	#( 0.01 -0.02 ).
+
+	updated :=
+		self basicTarget
+			withUpdatedWeightsRows:	gradientLayer
+			stepFunction:
+			(
+				Rudesheim MachineLearning NeuralNetwork StepFunction SGD
+					learningRate:	0.5
+			).
+
+	[
+		self
+			assert:	self basicTarget weightsRows first first
+			closeTo:	0.5
+			precision:	0.0001.
+
+		self
+			assert:	gradientLayer weightsRows first first
+			closeTo:	0.01
+			precision:	0.0001.
+
+		self
+			assert:	updated weightsRows first first
+			closeTo:	0.495
+			precision:	0.0001.
+
+		self
+			assert:	updated biases last
+			closeTo:	-0.19
+			precision:	0.0001.
+	]
+		ensure:
+		[
+			updated releaseRudesheim.
+			gradientLayer releaseRudesheim.
+		].
+]
+
+{ #category : 'tests' }
+LinearTransformLayerOpenCLNeuralNetworkMachineLearningRudesheimTest >> testWithUpdatedWeightsRowsStepFunctionMatchesPure [
+	|
+		stepFunction
+		oclUpdated
+		pureUpdated
+	|
+
+	stepFunction :=
+		Rudesheim MachineLearning NeuralNetwork StepFunction SGD
+			learningRate:	0.3.
+
+	oclUpdated :=
+		self basicTarget
+			withUpdatedWeightsRows:
+			(
+				self targetClass
+					weightsRows:	#( #(0.01 -0.02 0.03) #(0.04 0.05 -0.06) )
+					biases:	#( 0.01 -0.02 )
+			)
+			stepFunction:	stepFunction.
+
+	pureUpdated :=
+		self pureTarget
+			withUpdatedWeightsRows:
+			(
+				Rudesheim MachineLearning NeuralNetwork Pure Layer LinearTransform
+					weightsRows:	#( #(0.01 -0.02 0.03) #(0.04 0.05 -0.06) )
+					biases:	#( 0.01 -0.02 )
+			)
+			stepFunction:	stepFunction.
 
 	oclUpdated weightsRows
 		with:	pureUpdated weightsRows

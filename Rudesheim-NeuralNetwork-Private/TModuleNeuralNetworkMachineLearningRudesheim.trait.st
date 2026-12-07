@@ -6,14 +6,14 @@ Trait {
 
 { #category : 'evaluating' }
 TModuleNeuralNetworkMachineLearningRudesheim classSide >> forward:	anInputNumbersSequencialCollection [
-	
+
 	^ self subclassResponsibility.
 ]
 
 { #category : 'converting' }
 TModuleNeuralNetworkMachineLearningRudesheim classSide >> withUpdatedWeightsRows:	aTLinearTransformLayerNeuralNetworkMachineLearningRudesheim
-learningRate:				aRateFloat [
-	
+stepFunction:				aTStepFunctionNeuralNetworkMachineLearningRudesheim [
+
 	^ self subclassResponsibility.
 ]
 
@@ -25,8 +25,8 @@ TModuleNeuralNetworkMachineLearningRudesheim >> forward: anInputNumbersSequencia
 
 { #category : 'converting' }
 TModuleNeuralNetworkMachineLearningRudesheim >> withUpdatedWeightsRows: aTLinearTransformLayerNeuralNetworkMachineLearningRudesheim
-learningRate: aRateFloat [
+stepFunction: aTStepFunctionNeuralNetworkMachineLearningRudesheim [
 	^ self class
 		withUpdatedWeightsRows:	aTLinearTransformLayerNeuralNetworkMachineLearningRudesheim
-		learningRate:	aRateFloat.
+		stepFunction:	aTStepFunctionNeuralNetworkMachineLearningRudesheim.
 ]

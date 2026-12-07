@@ -6,6 +6,7 @@ Class {
 	#instVars : [
 		'criterion',
 		'learningRate',
+		'stepFunction',
 		'epochs'
 	],
 	#category : 'Rudesheim-NeuralNetwork-Private',
@@ -76,10 +77,29 @@ TrainerNeuralNetworkMachineLearningRudesheim >> learningRate [
 
 { #category : 'accessing' }
 TrainerNeuralNetworkMachineLearningRudesheim >> learningRate: aRateFloat [
+	"Plain SGD with aRateFloat. Drops any StepFunction set earlier, so the last one of
+	learningRate: / stepFunction: wins."
 	learningRate := aRateFloat.
+	stepFunction := nil.
 ]
 
 { #category : 'initialization' }
 TrainerNeuralNetworkMachineLearningRudesheim >> setCriterion: aTCriterionNeuralNetworkMachineLearningRudesheim [
 	criterion := aTCriterionNeuralNetworkMachineLearningRudesheim.
+]
+
+{ #category : 'accessing' }
+TrainerNeuralNetworkMachineLearningRudesheim >> stepFunction [
+	^ stepFunction
+		ifNil:
+		[
+			stepFunction :=
+				Rudesheim MachineLearning NeuralNetwork StepFunction SGD
+					learningRate:	self learningRate.
+		].
+]
+
+{ #category : 'accessing' }
+TrainerNeuralNetworkMachineLearningRudesheim >> stepFunction: aTStepFunctionNeuralNetworkMachineLearningRudesheim [
+	stepFunction := aTStepFunctionNeuralNetworkMachineLearningRudesheim.
 ]
