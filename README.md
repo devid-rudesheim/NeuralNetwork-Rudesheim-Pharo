@@ -182,7 +182,7 @@ dataset :=
 trainer :=
 	nn Trainer new
 		epochs: 100;
-		learningRate: 0.05;
+		stepFunction: ( nn StepFunction SGD learningRate: 0.05 );
 		yourself.
 
 result :=
