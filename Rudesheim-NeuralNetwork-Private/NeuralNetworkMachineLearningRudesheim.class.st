@@ -31,13 +31,13 @@ NeuralNetworkMachineLearningRudesheim class >> Model [
 ]
 
 { #category : 'namespace' }
-NeuralNetworkMachineLearningRudesheim class >> ONNX [
-	^ ONNXNeuralNetworkMachineLearningRudesheim.
+NeuralNetworkMachineLearningRudesheim class >> Node [
+	^ NodeNeuralNetworkMachineLearningRudesheim.
 ]
 
 { #category : 'namespace' }
-NeuralNetworkMachineLearningRudesheim class >> Node [
-	^ NodeNeuralNetworkMachineLearningRudesheim.
+NeuralNetworkMachineLearningRudesheim class >> ONNX [
+	^ ONNXNeuralNetworkMachineLearningRudesheim.
 ]
 
 { #category : 'namespace' }

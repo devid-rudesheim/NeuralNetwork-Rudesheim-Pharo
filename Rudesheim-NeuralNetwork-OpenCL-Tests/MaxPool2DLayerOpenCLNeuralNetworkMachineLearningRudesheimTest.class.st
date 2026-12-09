@@ -121,30 +121,6 @@ MaxPool2DLayerOpenCLNeuralNetworkMachineLearningRudesheimTest >> testBackwardRou
 ]
 
 { #category : 'tests' }
-MaxPool2DLayerOpenCLNeuralNetworkMachineLearningRudesheimTest >> testWithUpdatedWeightsRowsIsNoOpForParameterlessLayer [
-	|
-		layer
-	|
-
-	layer :=
-		self targetClass
-			window:	self defaultWindow.
-
-	self
-		assert:
-		(
-			layer
-				withUpdatedWeightsRows:	nil
-				stepFunction:
-				(
-					Rudesheim MachineLearning NeuralNetwork StepFunction SGD
-						learningRate:	0.01
-				)
-		)
-		equals:	layer.
-]
-
-{ #category : 'tests' }
 MaxPool2DLayerOpenCLNeuralNetworkMachineLearningRudesheimTest >> testForwardMatchesHandComputedMax [
 	|
 		layer
@@ -182,4 +158,28 @@ MaxPool2DLayerOpenCLNeuralNetworkMachineLearningRudesheimTest >> testForwardMatc
 	self
 		assert:	output
 		equals:	#( 5.0 8.0 9.0 6.0 ).
+]
+
+{ #category : 'tests' }
+MaxPool2DLayerOpenCLNeuralNetworkMachineLearningRudesheimTest >> testWithUpdatedWeightsRowsIsNoOpForParameterlessLayer [
+	|
+		layer
+	|
+
+	layer :=
+		self targetClass
+			window:	self defaultWindow.
+
+	self
+		assert:
+		(
+			layer
+				withUpdatedWeightsRows:	nil
+				stepFunction:
+				(
+					Rudesheim MachineLearning NeuralNetwork StepFunction SGD
+						learningRate:	0.01
+				)
+		)
+		equals:	layer.
 ]

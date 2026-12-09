@@ -29,10 +29,14 @@ StepKernelSourceOpenCLNeuralNetworkMachineLearningRudesheim class >> sourceFor: 
 	extraArguments
 		do:
 		[ :each |
-			( self reservedNames includes: each name )
+			(
+				self reservedNames
+					includes:	each name
+			)
 				ifTrue:
 				[
-					self error: 'Step argument name collides with the kernel skeleton: ' , each name.
+					self
+						error:	'Step argument name collides with the kernel skeleton: ' , each name.
 				].
 		].
 

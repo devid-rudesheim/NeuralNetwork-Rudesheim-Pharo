@@ -143,10 +143,10 @@ LinearTransformLayerOpenCLNeuralNetworkMachineLearningRudesheimTest >> testWithU
 		self basicTarget
 			withUpdatedWeightsRows:	gradientLayer
 			stepFunction:
-		(
-			Rudesheim MachineLearning NeuralNetwork StepFunction SGD
-				learningRate:	0.1
-		).
+			(
+				Rudesheim MachineLearning NeuralNetwork StepFunction SGD
+					learningRate:	0.1
+			).
 
 	pureUpdated :=
 		self pureTarget
@@ -157,10 +157,10 @@ LinearTransformLayerOpenCLNeuralNetworkMachineLearningRudesheimTest >> testWithU
 					biases:	#( 0.01 -0.02 )
 			)
 			stepFunction:
-		(
-			Rudesheim MachineLearning NeuralNetwork StepFunction SGD
-				learningRate:	0.1
-		).
+			(
+				Rudesheim MachineLearning NeuralNetwork StepFunction SGD
+					learningRate:	0.1
+			).
 
 	oclUpdated weightsRows
 		with:	pureUpdated weightsRows
@@ -208,7 +208,6 @@ LinearTransformLayerOpenCLNeuralNetworkMachineLearningRudesheimTest >> testWithU
 				Rudesheim MachineLearning NeuralNetwork StepFunction SGD
 					learningRate:	0.5
 			).
-
 	[
 		self
 			assert:	self basicTarget weightsRows first first

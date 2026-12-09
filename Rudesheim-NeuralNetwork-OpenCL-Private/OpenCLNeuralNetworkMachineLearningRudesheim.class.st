@@ -870,15 +870,15 @@ count: aCountInteger [
 			cachedCLKernelAt:	aStepFunction kernelName
 			ofProgram:	program
 			withParameterTypes:
+			{
+				TFBasicType pointer.
+				TFBasicType pointer.
+				TFBasicType pointer.
+				TFBasicType uint
+			} ,
 			(
-				{
-					TFBasicType pointer.
-					TFBasicType pointer.
-					TFBasicType pointer.
-					TFBasicType uint
-				}
-					,
-					( extraArguments collect: #parameterType )
+				extraArguments
+					collect:	#parameterType
 			).
 
 	steppedBuffer :=
@@ -895,15 +895,15 @@ count: aCountInteger [
 			}
 		}
 		withArguments:
+		{
+			aWeightsBuffer.
+			aGradientsBuffer.
+			steppedBuffer.
+			aCountInteger
+		} ,
 		(
-			{
-				aWeightsBuffer.
-				aGradientsBuffer.
-				steppedBuffer.
-				aCountInteger
-			}
-				,
-				( extraArguments collect: #value )
+			extraArguments
+				collect:	#value
 		).
 
 	^ steppedBuffer.

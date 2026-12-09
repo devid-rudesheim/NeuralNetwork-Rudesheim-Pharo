@@ -56,7 +56,6 @@ StepKernelSourceOpenCLNeuralNetworkMachineLearningRudesheimTest >> testNewBuffer
 			weights:	weightsBuffer
 			gradients:	gradientsBuffer
 			count:	weights size.
-
 	[
 		stepped :=
 			cl commandQueue
@@ -71,7 +70,11 @@ StepKernelSourceOpenCLNeuralNetworkMachineLearningRudesheimTest >> testNewBuffer
 			steppedBuffer release.
 		].
 
-	( stepFunction valueFrom: weights gradient: gradients )
+	(
+		stepFunction
+			valueFrom:	weights
+			gradient:	gradients
+	)
 		with:	stepped
 		do:
 		[ :expected :actual |
@@ -85,19 +88,21 @@ StepKernelSourceOpenCLNeuralNetworkMachineLearningRudesheimTest >> testNewBuffer
 { #category : 'tests' }
 StepKernelSourceOpenCLNeuralNetworkMachineLearningRudesheimTest >> testSourceDeclaresKernelWithStepFunctionName [
 	self
-		assert:	( self generatedSource includesSubstring: 'kernel void ApplySgdStep' ).
+		assert:
+		(
+			self generatedSource
+				includesSubstring:	'kernel void ApplySgdStep'
+		).
 ]
 
 { #category : 'tests' }
 StepKernelSourceOpenCLNeuralNetworkMachineLearningRudesheimTest >> testSourceDeclaresStepArgumentsAfterCount [
 	self
-		assert:	( self generatedSource includesSubstring: 'uint count, float eta' ).
-]
-
-{ #category : 'tests' }
-StepKernelSourceOpenCLNeuralNetworkMachineLearningRudesheimTest >> testSourceEmbedsExpressionInSkeleton [
-	self
-		assert:	( self generatedSource includesSubstring: 'out[i] = x - ( eta * d );' ).
+		assert:
+		(
+			self generatedSource
+				includesSubstring:	'uint count, float eta'
+		).
 ]
 
 { #category : 'tests' }
@@ -105,5 +110,19 @@ StepKernelSourceOpenCLNeuralNetworkMachineLearningRudesheimTest >> testSourceDoe
 	"The value goes in as a kernel argument; baking it into the source would
 	force a recompilation for every learning rate."
 	self
-		deny:	( self generatedSource includesSubstring: '0.1' ).
+		deny:
+		(
+			self generatedSource
+				includesSubstring:	'0.1'
+		).
+]
+
+{ #category : 'tests' }
+StepKernelSourceOpenCLNeuralNetworkMachineLearningRudesheimTest >> testSourceEmbedsExpressionInSkeleton [
+	self
+		assert:
+		(
+			self generatedSource
+				includesSubstring:	'out[i] = x - ( eta * d );'
+		).
 ]

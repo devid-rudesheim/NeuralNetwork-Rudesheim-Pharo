@@ -20,11 +20,6 @@ MaxPool2DLayerOpenCLNeuralNetworkMachineLearningRudesheim class >> fromSoilGraph
 ]
 
 { #category : 'as yet unclassified' }
-MaxPool2DLayerOpenCLNeuralNetworkMachineLearningRudesheim class >> nameForONNX [
-	^ 'MaxPool'.
-]
-
-{ #category : 'as yet unclassified' }
 MaxPool2DLayerOpenCLNeuralNetworkMachineLearningRudesheim class >> species [
 	^ MaxPool2DLayerOpenCLNeuralNetworkMachineLearningRudesheim.
 ]

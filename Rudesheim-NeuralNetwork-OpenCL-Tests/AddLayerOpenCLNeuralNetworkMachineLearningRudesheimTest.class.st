@@ -40,22 +40,6 @@ AddLayerOpenCLNeuralNetworkMachineLearningRudesheimTest >> testBackwardDuplicate
 ]
 
 { #category : 'tests' }
-AddLayerOpenCLNeuralNetworkMachineLearningRudesheimTest >> testWithUpdatedWeightsRowsIsNoOpForParameterlessLayer [
-	self
-		assert:
-		(
-			self targetClass
-				withUpdatedWeightsRows:	nil
-				stepFunction:
-				(
-					Rudesheim MachineLearning NeuralNetwork StepFunction SGD
-						learningRate:	0.01
-				)
-		)
-		equals:	self targetClass.
-]
-
-{ #category : 'tests' }
 AddLayerOpenCLNeuralNetworkMachineLearningRudesheimTest >> testForwardAddsConcatenatedPredecessorHalvesElementWise [
 	|
 		output
@@ -80,4 +64,20 @@ AddLayerOpenCLNeuralNetworkMachineLearningRudesheimTest >> testForwardAddsConcat
 	self
 		assert:	output
 		equals:	#( 11.0 22.0 33.0 44.0 ).
+]
+
+{ #category : 'tests' }
+AddLayerOpenCLNeuralNetworkMachineLearningRudesheimTest >> testWithUpdatedWeightsRowsIsNoOpForParameterlessLayer [
+	self
+		assert:
+		(
+			self targetClass
+				withUpdatedWeightsRows:	nil
+				stepFunction:
+				(
+					Rudesheim MachineLearning NeuralNetwork StepFunction SGD
+						learningRate:	0.01
+				)
+		)
+		equals:	self targetClass.
 ]

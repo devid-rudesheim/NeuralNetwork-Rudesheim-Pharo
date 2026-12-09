@@ -12,6 +12,14 @@ BatchNormalizationLayerOpenCLNeuralNetworkMachineLearningRudesheimTest class >> 
 ]
 
 { #category : 'accessing' }
+BatchNormalizationLayerOpenCLNeuralNetworkMachineLearningRudesheimTest >> defaultLayer [
+	^ self targetClass
+		scale:	#( 2.0 0.5 )
+		shift:	#( 1.0 -1.0 )
+		window:	self defaultWindow.
+]
+
+{ #category : 'accessing' }
 BatchNormalizationLayerOpenCLNeuralNetworkMachineLearningRudesheimTest >> defaultWindow [
 	|
 		extentClass
@@ -47,14 +55,6 @@ BatchNormalizationLayerOpenCLNeuralNetworkMachineLearningRudesheimTest >> defaul
 				bottom:	0
 				right:	0
 		).
-]
-
-{ #category : 'accessing' }
-BatchNormalizationLayerOpenCLNeuralNetworkMachineLearningRudesheimTest >> defaultLayer [
-	^ self targetClass
-		scale:	#( 2.0 0.5 )
-		shift:	#( 1.0 -1.0 )
-		window:	self defaultWindow.
 ]
 
 { #category : 'tests' }
@@ -93,6 +93,32 @@ BatchNormalizationLayerOpenCLNeuralNetworkMachineLearningRudesheimTest >> testBa
 ]
 
 { #category : 'tests' }
+BatchNormalizationLayerOpenCLNeuralNetworkMachineLearningRudesheimTest >> testForwardMatchesHandComputedPerChannelAffine [
+	|
+		layer
+		output
+	|
+
+	layer := self defaultLayer.
+
+	output :=
+	(
+		layer
+			forward:
+			#(
+				1.0
+				2.0
+				4.0
+				8.0
+			)
+	) asArray.
+
+	self
+		assert:	output
+		equals:	#( 3.0 5.0 1.0 3.0 ).
+]
+
+{ #category : 'tests' }
 BatchNormalizationLayerOpenCLNeuralNetworkMachineLearningRudesheimTest >> testWithUpdatedWeightsRowsMatchesHandComputedSGDStep [
 	|
 		gradientLayer
@@ -109,10 +135,10 @@ BatchNormalizationLayerOpenCLNeuralNetworkMachineLearningRudesheimTest >> testWi
 		self defaultLayer
 			withUpdatedWeightsRows:	gradientLayer
 			stepFunction:
-		(
-			Rudesheim MachineLearning NeuralNetwork StepFunction SGD
-				learningRate:	0.1
-		).
+			(
+				Rudesheim MachineLearning NeuralNetwork StepFunction SGD
+					learningRate:	0.1
+			).
 
 	"left - rate*right, same SGD shape as LinearTransformLayerOpenCL. Compared
 	with closeTo:precision: rather than equals: since the OpenCL kernel
@@ -137,30 +163,4 @@ BatchNormalizationLayerOpenCLNeuralNetworkMachineLearningRudesheimTest >> testWi
 				closeTo:	right
 				precision:	0.0001.
 		].
-]
-
-{ #category : 'tests' }
-BatchNormalizationLayerOpenCLNeuralNetworkMachineLearningRudesheimTest >> testForwardMatchesHandComputedPerChannelAffine [
-	|
-		layer
-		output
-	|
-
-	layer := self defaultLayer.
-
-	output :=
-	(
-		layer
-			forward:
-			#(
-				1.0
-				2.0
-				4.0
-				8.0
-			)
-	) asArray.
-
-	self
-		assert:	output
-		equals:	#( 3.0 5.0 1.0 3.0 ).
 ]

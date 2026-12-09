@@ -21,11 +21,6 @@ LinearTransformLayerNeuralNetworkMachineLearningRudesheim class >> defaultWeight
 	^ OrderedCollection new.
 ]
 
-{ #category : 'accessing' }
-LinearTransformLayerNeuralNetworkMachineLearningRudesheim class >> species [
-	^ LinearTransformLayerNeuralNetworkMachineLearningRudesheim.
-]
-
 { #category : 'instance creation' }
 LinearTransformLayerNeuralNetworkMachineLearningRudesheim class >> fromSoilGraphNodeRecord: aGraphNodeRecordSoilNeuralNetworkMachineLearningRudesheim [
 	^ self
@@ -34,6 +29,11 @@ LinearTransformLayerNeuralNetworkMachineLearningRudesheim class >> fromSoilGraph
 			Rudesheim MachineLearning NeuralNetwork Soil WeightsSource
 				tensorDescriptorRecords:	aGraphNodeRecordSoilNeuralNetworkMachineLearningRudesheim tensorDescriptorRecords
 		).
+]
+
+{ #category : 'accessing' }
+LinearTransformLayerNeuralNetworkMachineLearningRudesheim class >> species [
+	^ LinearTransformLayerNeuralNetworkMachineLearningRudesheim.
 ]
 
 { #category : 'evaluating' }

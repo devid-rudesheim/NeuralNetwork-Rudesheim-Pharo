@@ -187,17 +187,17 @@ LinearTransformLayerOpenCLNeuralNetworkMachineLearningRudesheim >> backward: aBa
 ]
 
 { #category : 'accessing' }
-LinearTransformLayerOpenCLNeuralNetworkMachineLearningRudesheim >> biasesBuffer [
-	"The device-side biases. Owned by this layer: read it, never release it."
-	^ biasesBuffer.
-]
-
-{ #category : 'accessing' }
 LinearTransformLayerOpenCLNeuralNetworkMachineLearningRudesheim >> biases [
 	^ Rudesheim MachineLearning NeuralNetwork OpenCL commandQueue
 		readFrom:	biasesBuffer
 		count:	rows
 		elementType:	TFBasicType float.
+]
+
+{ #category : 'accessing' }
+LinearTransformLayerOpenCLNeuralNetworkMachineLearningRudesheim >> biasesBuffer [
+	"The device-side biases. Owned by this layer: read it, never release it."
+	^ biasesBuffer.
 ]
 
 { #category : 'evaluating' }
@@ -429,17 +429,17 @@ stepFunction: aTStepFunctionNeuralNetworkMachineLearningRudesheim [
 			count:	rows * columns.
 
 	steppedBiasesBuffer :=
+	[
+		cl
+			newBufferSteppedBy:	aTStepFunctionNeuralNetworkMachineLearningRudesheim
+			weights:	self biasesBuffer
+			gradients:	aLinearTransformLayerOpenCLNeuralNetworkMachineLearningRudesheim biasesBuffer
+			count:	rows.
+	]
+		ifCurtailed:
 		[
-			cl
-				newBufferSteppedBy:	aTStepFunctionNeuralNetworkMachineLearningRudesheim
-				weights:	self biasesBuffer
-				gradients:	aLinearTransformLayerOpenCLNeuralNetworkMachineLearningRudesheim biasesBuffer
-				count:	rows.
-		]
-			ifCurtailed:
-			[
-				steppedWeightsBuffer release.
-			].
+			steppedWeightsBuffer release.
+		].
 
 	^ self species
 		rows:	rows
