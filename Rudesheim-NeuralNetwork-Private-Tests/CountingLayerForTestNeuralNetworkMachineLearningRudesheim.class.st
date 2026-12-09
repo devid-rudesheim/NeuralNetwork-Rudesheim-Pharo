@@ -76,6 +76,6 @@ CountingLayerForTestNeuralNetworkMachineLearningRudesheim >> forwardCallCount [
 
 { #category : 'converting' }
 CountingLayerForTestNeuralNetworkMachineLearningRudesheim >> withUpdatedWeightsRows: aCountingLayerForTestNeuralNetworkMachineLearningRudesheim
-learningRate: aRateFloat [
+stepFunction: aTStepFunctionNeuralNetworkMachineLearningRudesheim [
 	^ self.
 ]

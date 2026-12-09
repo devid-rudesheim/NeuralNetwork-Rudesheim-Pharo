@@ -81,26 +81,6 @@ GlobalAveragePoolLayerOpenCLNeuralNetworkMachineLearningRudesheimTest >> testBac
 ]
 
 { #category : 'tests' }
-GlobalAveragePoolLayerOpenCLNeuralNetworkMachineLearningRudesheimTest >> testWithUpdatedWeightsRowsIsNoOpForParameterlessLayer [
-	|
-		layer
-	|
-
-	layer :=
-		self targetClass
-			window:	self defaultWindow.
-
-	self
-		assert:
-		(
-			layer
-				withUpdatedWeightsRows:	nil
-				learningRate:	0.01
-		)
-		equals:	layer.
-]
-
-{ #category : 'tests' }
 GlobalAveragePoolLayerOpenCLNeuralNetworkMachineLearningRudesheimTest >> testForwardMatchesHandComputedPerChannelAverage [
 	|
 		layer
@@ -130,4 +110,28 @@ GlobalAveragePoolLayerOpenCLNeuralNetworkMachineLearningRudesheimTest >> testFor
 	self
 		assert:	output
 		equals:	#( 2.5 6.5 ).
+]
+
+{ #category : 'tests' }
+GlobalAveragePoolLayerOpenCLNeuralNetworkMachineLearningRudesheimTest >> testWithUpdatedWeightsRowsIsNoOpForParameterlessLayer [
+	|
+		layer
+	|
+
+	layer :=
+		self targetClass
+			window:	self defaultWindow.
+
+	self
+		assert:
+		(
+			layer
+				withUpdatedWeightsRows:	nil
+				stepFunction:
+				(
+					Rudesheim MachineLearning NeuralNetwork StepFunction SGD
+						learningRate:	0.01
+				)
+		)
+		equals:	layer.
 ]

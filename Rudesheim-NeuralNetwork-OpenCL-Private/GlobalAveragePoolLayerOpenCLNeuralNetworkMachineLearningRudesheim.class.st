@@ -1,5 +1,5 @@
 "
-GlobalAveragePoolLayerOpenCLNeuralNetworkMachineLearningRudesheim is a spatial global-average-pooling layer that runs on the OpenCL backend: it averages every element of a channel's whole (rows x columns) extent down to a single value per channel. It reuses WindowSpecificationSoilNeuralNetworkMachineLearningRudesheim (kernel = stride = the full input rows/columns, no padding) the same way MaxPool2DLayerOpenCLNeuralNetworkMachineLearningRudesheim does, but averages instead of taking the max -- kept as its own class rather than a mode flag on MaxPool2D per note/oop-guideline.md (no switch/if branching by kind). It has no learned parameters, so withUpdatedWeightsRows:learningRate: is a no-op. backward: is the exact inverse of the forward average: since every spatial position in a channel contributed equally to that channel's averaged output, the channel's incoming gradient is divided evenly back across all (rows x columns) positions of that channel.
+GlobalAveragePoolLayerOpenCLNeuralNetworkMachineLearningRudesheim is a spatial global-average-pooling layer that runs on the OpenCL backend: it averages every element of a channel's whole (rows x columns) extent down to a single value per channel. It reuses WindowSpecificationSoilNeuralNetworkMachineLearningRudesheim (kernel = stride = the full input rows/columns, no padding) the same way MaxPool2DLayerOpenCLNeuralNetworkMachineLearningRudesheim does, but averages instead of taking the max -- kept as its own class rather than a mode flag on MaxPool2D per note/oop-guideline.md (no switch/if branching by kind). It has no learned parameters, so withUpdatedWeightsRows:stepFunction: is a no-op. backward: is the exact inverse of the forward average: since every spatial position in a channel contributed equally to that channel's averaged output, the channel's incoming gradient is divided evenly back across all (rows x columns) positions of that channel.
 "
 Class {
 	#name : 'GlobalAveragePoolLayerOpenCLNeuralNetworkMachineLearningRudesheim',
@@ -192,6 +192,6 @@ GlobalAveragePoolLayerOpenCLNeuralNetworkMachineLearningRudesheim >> setWindow: 
 
 { #category : 'converting' }
 GlobalAveragePoolLayerOpenCLNeuralNetworkMachineLearningRudesheim >> withUpdatedWeightsRows: aTLinearTransformLayerNeuralNetworkMachineLearningRudesheim
-learningRate: aRateFloat [
+stepFunction: aTStepFunctionNeuralNetworkMachineLearningRudesheim [
 	^ self.
 ]

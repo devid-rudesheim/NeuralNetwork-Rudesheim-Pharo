@@ -20,76 +20,6 @@ TrainerNeuralNetworkMachineLearningRudesheimTest >> defaultTimeLimit [
 ]
 
 { #category : 'tests' }
-TrainerNeuralNetworkMachineLearningRudesheimTest >> testCriterionCanBeProvidedFromArchitectureBackend [
-	|
-		nn
-		trainer
-	|
-
-	nn := Rudesheim MachineLearning NeuralNetwork.
-
-	trainer :=
-		self targetClass
-			criterion:
-			(
-				nn Architecture MLP
-					criterion:	nn OpenCL
-			).
-
-	self
-		assert:	trainer criterion
-		equals:	MSECriterionOpenCLNeuralNetworkMachineLearningRudesheim.
-]
-
-{ #category : 'tests' }
-TrainerNeuralNetworkMachineLearningRudesheimTest >> testCriterionCanBeSelectedFromModelBackend [
-	|
-		nn
-		model
-		dataset
-		result
-	|
-
-	self
-		timeLimit:	30 seconds.
-
-	nn := Rudesheim MachineLearning NeuralNetwork.
-
-	model :=
-		nn Pure Model
-			neuralNetworkLayers:
-			{
-				nn Layer LinearTransform
-					weightsRows:	#( #(0.5 0.3) )
-					biases:	#( 0.0 )
-			}.
-
-	dataset :=
-	{
-		nn Predictions
-			inputPredictions:	#( 1.0 0.0 )
-			outputPredictions:	#( 1.0 )
-	}.
-
-	result :=
-		self basicTarget
-			train:	model
-			withDataset:	dataset
-			byCriterion:
-			[ :criterion |
-				self
-					assert:	criterion
-					equals:	model backend Criterion.
-
-				criterion MSE.
-			].
-
-	self
-		assert:	result last backend
-		equals:	model backend.
-]
-
-{ #category : 'tests' }
 TrainerNeuralNetworkMachineLearningRudesheimTest >> runXOR0 [
 	|
 		nn
@@ -194,11 +124,111 @@ TrainerNeuralNetworkMachineLearningRudesheimTest >> runXOR0 [
 ]
 
 { #category : 'tests' }
-TrainerNeuralNetworkMachineLearningRudesheimTest >> testXOR0 [
-	self
-		timeLimit:	2 minutes.
+TrainerNeuralNetworkMachineLearningRudesheimTest >> testCriterionCanBeProvidedFromArchitectureBackend [
+	|
+		nn
+		trainer
+	|
 
-	self runXOR0.
+	nn := Rudesheim MachineLearning NeuralNetwork.
+
+	trainer :=
+		self targetClass
+			criterion:
+			(
+				nn Architecture MLP
+					criterion:	nn OpenCL
+			).
+
+	self
+		assert:	trainer criterion
+		equals:	MSECriterionOpenCLNeuralNetworkMachineLearningRudesheim.
+]
+
+{ #category : 'tests' }
+TrainerNeuralNetworkMachineLearningRudesheimTest >> testCriterionCanBeSelectedFromModelBackend [
+	|
+		nn
+		model
+		dataset
+		result
+	|
+
+	self
+		timeLimit:	30 seconds.
+
+	nn := Rudesheim MachineLearning NeuralNetwork.
+
+	model :=
+		nn Pure Model
+			neuralNetworkLayers:
+			{
+				nn Layer LinearTransform
+					weightsRows:	#( #(0.5 0.3) )
+					biases:	#( 0.0 )
+			}.
+
+	dataset :=
+	{
+		nn Predictions
+			inputPredictions:	#( 1.0 0.0 )
+			outputPredictions:	#( 1.0 )
+	}.
+
+	result :=
+		self basicTarget
+			train:	model
+			withDataset:	dataset
+			byCriterion:
+			[ :criterion |
+				self
+					assert:	criterion
+					equals:	model backend Criterion.
+
+				criterion MSE.
+			].
+
+	self
+		assert:	result last backend
+		equals:	model backend.
+]
+
+{ #category : 'tests' }
+TrainerNeuralNetworkMachineLearningRudesheimTest >> testStepFunctionDefaultsToSGDWithTheDefaultLearningRate [
+	|
+		trainer
+	|
+
+	trainer := self targetClass new.
+
+	self
+		assert:	trainer stepFunction class
+		equals:	Rudesheim MachineLearning NeuralNetwork StepFunction SGD.
+
+	self
+		assert:	trainer stepFunction learningRate
+		equals:	trainer defaultLearningRate.
+]
+
+{ #category : 'tests' }
+TrainerNeuralNetworkMachineLearningRudesheimTest >> testStepFunctionSetIsAnswered [
+	|
+		trainer
+		stepFunction
+	|
+
+	stepFunction :=
+		Rudesheim MachineLearning NeuralNetwork StepFunction SGD
+			learningRate:	0.5.
+
+	trainer :=
+		self targetClass new
+			stepFunction:	stepFunction;
+			yourself.
+
+	self
+		assert:	trainer stepFunction
+		equals:	stepFunction.
 ]
 
 { #category : 'tests' }
@@ -241,7 +271,11 @@ TrainerNeuralNetworkMachineLearningRudesheimTest >> testTrainingConvergesOnBranc
 		timeLimit:	2 minutes.
 
 	nn := Rudesheim MachineLearning NeuralNetwork.
-	trainer := TrainerNeuralNetworkMachineLearningRudesheim new    epochs: 500;    yourself.
+
+	trainer :=
+		TrainerNeuralNetworkMachineLearningRudesheim new
+			epochs:	500;
+			yourself.
 
 	source :=
 		#(
@@ -356,4 +390,12 @@ TrainerNeuralNetworkMachineLearningRudesheimTest >> testTrainingConvergesOnBranc
 						precision:	0.1.
 				].
 		].
+]
+
+{ #category : 'tests' }
+TrainerNeuralNetworkMachineLearningRudesheimTest >> testXOR0 [
+	self
+		timeLimit:	2 minutes.
+
+	self runXOR0.
 ]

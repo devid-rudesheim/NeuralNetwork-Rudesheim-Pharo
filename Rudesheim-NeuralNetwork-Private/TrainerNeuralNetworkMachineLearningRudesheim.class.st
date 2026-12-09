@@ -5,7 +5,7 @@ Class {
 	#classTraits : 'TTrainerNeuralNetworkMachineLearningRudesheim classTrait',
 	#instVars : [
 		'criterion',
-		'learningRate',
+		'stepFunction',
 		'epochs'
 	],
 	#category : 'Rudesheim-NeuralNetwork-Private',
@@ -67,19 +67,26 @@ TrainerNeuralNetworkMachineLearningRudesheim >> epochs: anEpochCountInteger [
 
 { #category : 'accessing' }
 TrainerNeuralNetworkMachineLearningRudesheim >> learningRate [
-	^ learningRate
-		ifNil:
-		[
-			learningRate := self defaultLearningRate.
-		].
-]
-
-{ #category : 'accessing' }
-TrainerNeuralNetworkMachineLearningRudesheim >> learningRate: aRateFloat [
-	learningRate := aRateFloat.
+	^ self defaultLearningRate.
 ]
 
 { #category : 'initialization' }
 TrainerNeuralNetworkMachineLearningRudesheim >> setCriterion: aTCriterionNeuralNetworkMachineLearningRudesheim [
 	criterion := aTCriterionNeuralNetworkMachineLearningRudesheim.
+]
+
+{ #category : 'accessing' }
+TrainerNeuralNetworkMachineLearningRudesheim >> stepFunction [
+	^ stepFunction
+		ifNil:
+		[
+			stepFunction :=
+				Rudesheim MachineLearning NeuralNetwork StepFunction SGD
+					learningRate:	self defaultLearningRate.
+		].
+]
+
+{ #category : 'accessing' }
+TrainerNeuralNetworkMachineLearningRudesheim >> stepFunction: aTStepFunctionNeuralNetworkMachineLearningRudesheim [
+	stepFunction := aTStepFunctionNeuralNetworkMachineLearningRudesheim.
 ]

@@ -31,13 +31,13 @@ NeuralNetworkMachineLearningRudesheim class >> Model [
 ]
 
 { #category : 'namespace' }
-NeuralNetworkMachineLearningRudesheim class >> ONNX [
-	^ ONNXNeuralNetworkMachineLearningRudesheim.
+NeuralNetworkMachineLearningRudesheim class >> Node [
+	^ NodeNeuralNetworkMachineLearningRudesheim.
 ]
 
 { #category : 'namespace' }
-NeuralNetworkMachineLearningRudesheim class >> Node [
-	^ NodeNeuralNetworkMachineLearningRudesheim.
+NeuralNetworkMachineLearningRudesheim class >> ONNX [
+	^ ONNXNeuralNetworkMachineLearningRudesheim.
 ]
 
 { #category : 'namespace' }
@@ -53,6 +53,11 @@ NeuralNetworkMachineLearningRudesheim class >> Pure [
 { #category : 'namespace' }
 NeuralNetworkMachineLearningRudesheim class >> Soil [
 	^ SoilNeuralNetworkMachineLearningRudesheim.
+]
+
+{ #category : 'namespace' }
+NeuralNetworkMachineLearningRudesheim class >> StepFunction [
+	^ StepFunctionNeuralNetworkMachineLearningRudesheim.
 ]
 
 { #category : 'namespace' }

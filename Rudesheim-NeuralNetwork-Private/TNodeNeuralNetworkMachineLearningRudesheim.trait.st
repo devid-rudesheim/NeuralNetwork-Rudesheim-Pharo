@@ -181,21 +181,21 @@ order: anOrderedCollection [
 
 { #category : 'training' }
 TNodeNeuralNetworkMachineLearningRudesheim >> rebuiltUsingParameterDeltas: aParameterDeltaIdentityDictionary
-learningRate: aRateFloat
+stepFunction: aTStepFunctionNeuralNetworkMachineLearningRudesheim
 cache: aRebuiltNodeCacheIdentityDictionary [
 	"Returns a new Node graph, structurally identical to self's, with every node's
-	layer replaced by layer withUpdatedWeightsRows:learningRate: applied against
+	layer replaced by layer withUpdatedWeightsRows:stepFunction: applied against
 	that node's entry in aParameterDeltaIdentityDictionary (the parameterDeltas
 	TBackwardModel>>backward:usingCriterion: returns, keyed by node). Predecessors
 	are rebuilt first (memoized, so a shared predecessor is only rebuilt once) --
 	this is how Trainer produces the next epoch's Model from one call to
 	backward:usingCriterion:.
 
-	A parameterized Layer's withUpdatedWeightsRows:learningRate: builds a whole
+	A parameterized Layer's withUpdatedWeightsRows:stepFunction: builds a whole
 	new instance (with its own new GPU buffers) rather than mutating self in
 	place, so once the replacement exists the superseded old layer's own buffers
 	are released via releaseIfApplicableRudesheim (a parameterless Layer's
-	withUpdatedWeightsRows:learningRate: is a no-op returning self unchanged, so
+	withUpdatedWeightsRows:stepFunction: is a no-op returning self unchanged, so
 	oldLayer == newLayer there and nothing needs releasing). Training repeats this
 	once per example, so without this release a long training run reliably
 	exhausts the VM's external-object table."
@@ -229,7 +229,7 @@ cache: aRebuiltNodeCacheIdentityDictionary [
 					[
 						oldLayer
 							withUpdatedWeightsRows:	delta
-							learningRate:	aRateFloat.
+							stepFunction:	aTStepFunctionNeuralNetworkMachineLearningRudesheim.
 					].
 
 			newLayer == oldLayer
@@ -247,7 +247,7 @@ cache: aRebuiltNodeCacheIdentityDictionary [
 						[ :eachPredecessorNode |
 							eachPredecessorNode
 								rebuiltUsingParameterDeltas:	aParameterDeltaIdentityDictionary
-								learningRate:	aRateFloat
+								stepFunction:	aTStepFunctionNeuralNetworkMachineLearningRudesheim
 								cache:	aRebuiltNodeCacheIdentityDictionary.
 						]
 				).
