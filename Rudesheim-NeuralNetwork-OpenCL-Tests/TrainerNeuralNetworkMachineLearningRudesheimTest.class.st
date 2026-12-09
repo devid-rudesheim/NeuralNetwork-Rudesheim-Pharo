@@ -359,15 +359,12 @@ TrainerNeuralNetworkMachineLearningRudesheimTest >> testTrainingConvergesOnBranc
 ]
 
 { #category : 'tests' }
-TrainerNeuralNetworkMachineLearningRudesheimTest >> testStepFunctionDefaultsToSGDWithTheLearningRate [
+TrainerNeuralNetworkMachineLearningRudesheimTest >> testStepFunctionDefaultsToSGDWithTheDefaultLearningRate [
 	|
 		trainer
 	|
 
-	trainer :=
-		self targetClass new
-			learningRate:	0.05;
-			yourself.
+	trainer := self targetClass new.
 
 	self
 		assert:	trainer stepFunction class
@@ -375,11 +372,11 @@ TrainerNeuralNetworkMachineLearningRudesheimTest >> testStepFunctionDefaultsToSG
 
 	self
 		assert:	trainer stepFunction learningRate
-		equals:	0.05.
+		equals:	trainer defaultLearningRate.
 ]
 
 { #category : 'tests' }
-TrainerNeuralNetworkMachineLearningRudesheimTest >> testStepFunctionSetLastWinsOverLearningRate [
+TrainerNeuralNetworkMachineLearningRudesheimTest >> testStepFunctionSetIsAnswered [
 	|
 		trainer
 		stepFunction
@@ -391,17 +388,10 @@ TrainerNeuralNetworkMachineLearningRudesheimTest >> testStepFunctionSetLastWinsO
 
 	trainer :=
 		self targetClass new
-			learningRate:	0.05;
 			stepFunction:	stepFunction;
 			yourself.
 
 	self
 		assert:	trainer stepFunction
 		equals:	stepFunction.
-
-	trainer learningRate: 0.2.
-
-	self
-		assert:	trainer stepFunction learningRate
-		equals:	0.2.
 ]

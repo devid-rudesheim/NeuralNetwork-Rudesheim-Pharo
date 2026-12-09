@@ -5,7 +5,6 @@ Class {
 	#classTraits : 'TTrainerNeuralNetworkMachineLearningRudesheim classTrait',
 	#instVars : [
 		'criterion',
-		'learningRate',
 		'stepFunction',
 		'epochs'
 	],
@@ -68,19 +67,7 @@ TrainerNeuralNetworkMachineLearningRudesheim >> epochs: anEpochCountInteger [
 
 { #category : 'accessing' }
 TrainerNeuralNetworkMachineLearningRudesheim >> learningRate [
-	^ learningRate
-		ifNil:
-		[
-			learningRate := self defaultLearningRate.
-		].
-]
-
-{ #category : 'accessing' }
-TrainerNeuralNetworkMachineLearningRudesheim >> learningRate: aRateFloat [
-	"Plain SGD with aRateFloat. Drops any StepFunction set earlier, so the last one of
-	learningRate: / stepFunction: wins."
-	learningRate := aRateFloat.
-	stepFunction := nil.
+	^ self defaultLearningRate.
 ]
 
 { #category : 'initialization' }
@@ -95,7 +82,7 @@ TrainerNeuralNetworkMachineLearningRudesheim >> stepFunction [
 		[
 			stepFunction :=
 				Rudesheim MachineLearning NeuralNetwork StepFunction SGD
-					learningRate:	self learningRate.
+					learningRate:	self defaultLearningRate.
 		].
 ]
 
