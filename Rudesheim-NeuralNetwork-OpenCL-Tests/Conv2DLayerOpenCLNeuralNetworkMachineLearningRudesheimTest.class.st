@@ -335,56 +335,6 @@ Conv2DLayerOpenCLNeuralNetworkMachineLearningRudesheimTest >> testBackwardMatche
 ]
 
 { #category : 'tests' }
-Conv2DLayerOpenCLNeuralNetworkMachineLearningRudesheimTest >> testWithUpdatedWeightsRowsMatchesHandComputedSGDStep [
-	|
-		window
-		layer
-		gradientLayer
-		updated
-	|
-
-	window := self defaultWindow.
-
-	layer :=
-		self targetClass
-			weights:	#( 0.1 0.2 -0.1 0.05 0.3 -0.2 0.15 -0.05 0.25 )
-			biases:	#( 0.1 )
-			window:	window.
-
-	gradientLayer :=
-		self targetClass
-			weights:	#( 1.0 2.0 3.0 4.0 5.0 6.0 7.0 8.0 9.0 )
-			biases:	#( 0.5 )
-			window:	window.
-
-	updated :=
-		layer
-			withUpdatedWeightsRows:	gradientLayer
-			learningRate:	0.1.
-
-	"left - rate*right, same SGD shape as LinearTransformLayerOpenCL"
-	updated weights
-		with:	#( 0.0 0.0 -0.4 -0.35 -0.2 -0.8 -0.55 -0.85 -0.65 )
-		do:
-		[ :left :right |
-			self
-				assert:	left
-				closeTo:	right
-				precision:	0.0001.
-		].
-
-	updated biases
-		with:	#( 0.05 )
-		do:
-		[ :left :right |
-			self
-				assert:	left
-				closeTo:	right
-				precision:	0.0001.
-		].
-]
-
-{ #category : 'tests' }
 Conv2DLayerOpenCLNeuralNetworkMachineLearningRudesheimTest >> testForwardMatchesHandComputedSumKernel [
 	|
 		extentClass
@@ -501,4 +451,58 @@ Conv2DLayerOpenCLNeuralNetworkMachineLearningRudesheimTest >> testForwardWithSam
 	self
 		assert:	output
 		equals:	#( 10.5 10.5 10.5 10.5 ).
+]
+
+{ #category : 'tests' }
+Conv2DLayerOpenCLNeuralNetworkMachineLearningRudesheimTest >> testWithUpdatedWeightsRowsMatchesHandComputedSGDStep [
+	|
+		window
+		layer
+		gradientLayer
+		updated
+	|
+
+	window := self defaultWindow.
+
+	layer :=
+		self targetClass
+			weights:	#( 0.1 0.2 -0.1 0.05 0.3 -0.2 0.15 -0.05 0.25 )
+			biases:	#( 0.1 )
+			window:	window.
+
+	gradientLayer :=
+		self targetClass
+			weights:	#( 1.0 2.0 3.0 4.0 5.0 6.0 7.0 8.0 9.0 )
+			biases:	#( 0.5 )
+			window:	window.
+
+	updated :=
+		layer
+			withUpdatedWeightsRows:	gradientLayer
+			stepFunction:
+			(
+				Rudesheim MachineLearning NeuralNetwork StepFunction SGD
+					learningRate:	0.1
+			).
+
+	"left - rate*right, same SGD shape as LinearTransformLayerOpenCL"
+	updated weights
+		with:	#( 0.0 0.0 -0.4 -0.35 -0.2 -0.8 -0.55 -0.85 -0.65 )
+		do:
+		[ :left :right |
+			self
+				assert:	left
+				closeTo:	right
+				precision:	0.0001.
+		].
+
+	updated biases
+		with:	#( 0.05 )
+		do:
+		[ :left :right |
+			self
+				assert:	left
+				closeTo:	right
+				precision:	0.0001.
+		].
 ]

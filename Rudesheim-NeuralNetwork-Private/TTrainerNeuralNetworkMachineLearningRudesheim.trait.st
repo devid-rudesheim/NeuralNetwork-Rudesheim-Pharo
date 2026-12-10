@@ -45,6 +45,11 @@ TTrainerNeuralNetworkMachineLearningRudesheim >> learningRate [
 	^ self class learningRate.
 ]
 
+{ #category : 'accessing' }
+TTrainerNeuralNetworkMachineLearningRudesheim >> stepFunction [
+	^ self subclassResponsibility.
+]
+
 { #category : 'initialization' }
 TTrainerNeuralNetworkMachineLearningRudesheim >> setCriterion: aTCriterionNeuralNetworkMachineLearningRudesheim [
 	^ self subclassResponsibility.
@@ -98,7 +103,7 @@ withExample: aTPredictionsNeuralNetworkMachineLearningRudesheim [
 	a strict superset of what this method used to do by hand (build a traceCollection,
 	walk it in reverse) -- no separate flat-only code path is needed. The one thing this
 	method still owns is turning backward:usingCriterion:'s { node. delta } pairs into
-	the next epoch's Model, via Node>>rebuiltUsingParameterDeltas:learningRate:cache:."
+	the next epoch's Model, via Node>>rebuiltUsingParameterDeltas:stepFunction:cache:."
 	|
 		result
 		parameterDeltasByNode
@@ -127,7 +132,7 @@ withExample: aTPredictionsNeuralNetworkMachineLearningRudesheim [
 			(
 				aTModelNeuralNetworkMachineLearningRudesheim outputNode
 					rebuiltUsingParameterDeltas:	parameterDeltasByNode
-					learningRate:	self learningRate
+					stepFunction:	self stepFunction
 					cache:	IdentityDictionary new
 			)
 			backend:	aTModelNeuralNetworkMachineLearningRudesheim backend
@@ -172,7 +177,7 @@ withDataset: aSequencialCollectionWithTPredictionsNeuralNetworkMachineLearningRu
 			].
 
 	"Every parameter-updated Layer/Node from every example this epoch (see
-	Node>>rebuiltUsingParameterDeltas:learningRate:cache:) is superseded and
+	Node>>rebuiltUsingParameterDeltas:stepFunction:cache:) is superseded and
 	unreachable by now, but the native semaphores OpenCL kernel launches use
 	(distinct from the buffers Layer>>releaseRudesheim already frees explicitly)
 	are only returned to their pool via GC-triggered finalization. Without

@@ -8,7 +8,7 @@ Trait {
 
 { #category : 'converting' }
 TActivationLayerNeuralNetworkMachineLearningRudesheim classSide >> withUpdatedWeightsRows:	aTLinearTransformLayerNeuralNetworkMachineLearningRudesheim
-learningRate:				aRateFloat [
+stepFunction: aTStepFunctionNeuralNetworkMachineLearningRudesheim [
 				
 	^ self.
 ]

@@ -1,5 +1,5 @@
 "
-MaxPool2DLayerOpenCLNeuralNetworkMachineLearningRudesheim is a 2D max-pooling layer that runs on the OpenCL backend. Like Conv2DLayerOpenCLNeuralNetworkMachineLearningRudesheim, it receives/returns flat number sequences -- the window is baked in at construction time. It has no learned parameters, so withUpdatedWeightsRows:learningRate: is a no-op. backward: routes each output cell's incoming gradient to only the input position that was its arg-max in the forward pass (all other input positions in that window receive no gradient from it); ties are broken the same way Pool2dForward does (first occurrence under strict '>'). To avoid a scatter/atomics, Pool2dBackward is expressed as a gather over input cells: for each input position it re-derives the (small) set of output cells whose window could have covered it, replays that output cell's arg-max scan, and accumulates the gradient only when this input position is the winner.
+MaxPool2DLayerOpenCLNeuralNetworkMachineLearningRudesheim is a 2D max-pooling layer that runs on the OpenCL backend. Like Conv2DLayerOpenCLNeuralNetworkMachineLearningRudesheim, it receives/returns flat number sequences -- the window is baked in at construction time. It has no learned parameters, so withUpdatedWeightsRows:stepFunction: is a no-op. backward: routes each output cell's incoming gradient to only the input position that was its arg-max in the forward pass (all other input positions in that window receive no gradient from it); ties are broken the same way Pool2dForward does (first occurrence under strict '>'). To avoid a scatter/atomics, Pool2dBackward is expressed as a gather over input cells: for each input position it re-derives the (small) set of output cells whose window could have covered it, replays that output cell's arg-max scan, and accumulates the gradient only when this input position is the winner.
 "
 Class {
 	#name : 'MaxPool2DLayerOpenCLNeuralNetworkMachineLearningRudesheim',
@@ -17,11 +17,6 @@ Class {
 MaxPool2DLayerOpenCLNeuralNetworkMachineLearningRudesheim class >> fromSoilGraphNodeRecord: aGraphNodeRecordSoilNeuralNetworkMachineLearningRudesheim [
 	^ self
 		window:	aGraphNodeRecordSoilNeuralNetworkMachineLearningRudesheim layerAttributesRecords first.
-]
-
-{ #category : 'as yet unclassified' }
-MaxPool2DLayerOpenCLNeuralNetworkMachineLearningRudesheim class >> nameForONNX [
-	^ 'MaxPool'.
 ]
 
 { #category : 'as yet unclassified' }
@@ -239,6 +234,6 @@ MaxPool2DLayerOpenCLNeuralNetworkMachineLearningRudesheim >> setWindow: aWindowS
 
 { #category : 'converting' }
 MaxPool2DLayerOpenCLNeuralNetworkMachineLearningRudesheim >> withUpdatedWeightsRows: aTLinearTransformLayerNeuralNetworkMachineLearningRudesheim
-learningRate: aRateFloat [
+stepFunction: aTStepFunctionNeuralNetworkMachineLearningRudesheim [
 	^ self.
 ]

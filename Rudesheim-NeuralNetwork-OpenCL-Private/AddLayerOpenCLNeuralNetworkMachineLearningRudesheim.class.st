@@ -1,5 +1,5 @@
 "
-AddLayerOpenCLNeuralNetworkMachineLearningRudesheim is an element-wise addition layer that runs on the OpenCL backend, used for residual/skip connections (e.g. resnet50-v2-7.onnx). It is stateless like ReLULayerOpenCLNeuralNetworkMachineLearningRudesheim, so fromSoilGraphNodeRecord:/forward:/backward: are class-side and the class itself is used as the Node's layer object. TNodeNeuralNetworkMachineLearningRudesheim>>valueFromPredecessorValues:givenInput: concatenates a 2-predecessor node's two branch outputs into one flat array before calling forward: -- since both branches always have equal length for a well-formed residual connection, forward: only needs to split that concatenated array in half and add the halves element-wise, with no separate shape/window state required. backward: is the exact inverse: d(output)/d(x1) = d(output)/d(x2) = 1, so the incoming gradient is duplicated into both halves of the returned input gradient (the graph-level backward traversal is responsible for routing each half to its own predecessor). It has no learned parameters, so withUpdatedWeightsRows:learningRate: is a no-op.
+AddLayerOpenCLNeuralNetworkMachineLearningRudesheim is an element-wise addition layer that runs on the OpenCL backend, used for residual/skip connections (e.g. resnet50-v2-7.onnx). It is stateless like ReLULayerOpenCLNeuralNetworkMachineLearningRudesheim, so fromSoilGraphNodeRecord:/forward:/backward: are class-side and the class itself is used as the Node's layer object. TNodeNeuralNetworkMachineLearningRudesheim>>valueFromPredecessorValues:givenInput: concatenates a 2-predecessor node's two branch outputs into one flat array before calling forward: -- since both branches always have equal length for a well-formed residual connection, forward: only needs to split that concatenated array in half and add the halves element-wise, with no separate shape/window state required. backward: is the exact inverse: d(output)/d(x1) = d(output)/d(x2) = 1, so the incoming gradient is duplicated into both halves of the returned input gradient (the graph-level backward traversal is responsible for routing each half to its own predecessor). It has no learned parameters, so withUpdatedWeightsRows:stepFunction: is a no-op.
 "
 Class {
 	#name : 'AddLayerOpenCLNeuralNetworkMachineLearningRudesheim',
@@ -193,6 +193,6 @@ AddLayerOpenCLNeuralNetworkMachineLearningRudesheim class >> fromSoilGraphNodeRe
 
 { #category : 'converting' }
 AddLayerOpenCLNeuralNetworkMachineLearningRudesheim class >> withUpdatedWeightsRows: aTLinearTransformLayerNeuralNetworkMachineLearningRudesheim
-learningRate: aRateFloat [
+stepFunction: aTStepFunctionNeuralNetworkMachineLearningRudesheim [
 	^ self.
 ]

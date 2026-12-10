@@ -23,6 +23,21 @@ LinearTransformLayerOpenCLNeuralNetworkMachineLearningRudesheim class >> fromSoi
 		).
 ]
 
+{ #category : 'instance creation' }
+LinearTransformLayerOpenCLNeuralNetworkMachineLearningRudesheim class >> rows: aRowCountInteger
+columns: aColumnCountInteger
+weightsBuffer: aWeightsBufferObject
+biasesBuffer: aBiasesBufferObject [
+	"Wraps buffers that already live on the device (no upload, no readback). The new
+	layer owns them: releaseRudesheim releases them."
+	^ super new
+		setRows:	aRowCountInteger
+		columns:	aColumnCountInteger
+		weightsBuffer:	aWeightsBufferObject
+		biasesBuffer:	aBiasesBufferObject;
+		yourself.
+]
+
 { #category : 'accessing' }
 LinearTransformLayerOpenCLNeuralNetworkMachineLearningRudesheim class >> species [
 	^ LinearTransformLayerOpenCLNeuralNetworkMachineLearningRudesheim.
@@ -179,6 +194,12 @@ LinearTransformLayerOpenCLNeuralNetworkMachineLearningRudesheim >> biases [
 		elementType:	TFBasicType float.
 ]
 
+{ #category : 'accessing' }
+LinearTransformLayerOpenCLNeuralNetworkMachineLearningRudesheim >> biasesBuffer [
+	"The device-side biases. Owned by this layer: read it, never release it."
+	^ biasesBuffer.
+]
+
 { #category : 'evaluating' }
 LinearTransformLayerOpenCLNeuralNetworkMachineLearningRudesheim >> forward: anInputNumbersSequencialCollection [
 	|
@@ -287,13 +308,24 @@ LinearTransformLayerOpenCLNeuralNetworkMachineLearningRudesheim >> forward: anIn
 
 { #category : 'releasing' }
 LinearTransformLayerOpenCLNeuralNetworkMachineLearningRudesheim >> releaseRudesheim [
-	"withUpdatedWeightsRows:learningRate: builds a whole new instance (with its
+	"withUpdatedWeightsRows:stepFunction: builds a whole new instance (with its
 	own new weightsBuffer/biasesBuffer) rather than mutating this one in place
 	-- release this instance's own buffers once it has been superseded, so
-	repeated training steps (Node>>rebuiltUsingParameterDeltas:learningRate:cache:)
+	repeated training steps (Node>>rebuiltUsingParameterDeltas:stepFunction:cache:)
 	don't leak one weightsBuffer/biasesBuffer pair per step."
 	weightsBuffer releaseRudesheim.
 	biasesBuffer releaseRudesheim.
+]
+
+{ #category : 'initialization' }
+LinearTransformLayerOpenCLNeuralNetworkMachineLearningRudesheim >> setRows: aRowCountInteger
+columns: aColumnCountInteger
+weightsBuffer: aWeightsBufferObject
+biasesBuffer: aBiasesBufferObject [
+	rows := aRowCountInteger.
+	columns := aColumnCountInteger.
+	weightsBuffer := aWeightsBufferObject.
+	biasesBuffer := aBiasesBufferObject.
 ]
 
 { #category : 'initialization' }
@@ -340,6 +372,12 @@ biases: aBiasesSequencialCollection [
 ]
 
 { #category : 'accessing' }
+LinearTransformLayerOpenCLNeuralNetworkMachineLearningRudesheim >> weightsBuffer [
+	"The device-side weights. Owned by this layer: read it, never release it."
+	^ weightsBuffer.
+]
+
+{ #category : 'accessing' }
 LinearTransformLayerOpenCLNeuralNetworkMachineLearningRudesheim >> weightsRows [
 	|
 		queue
@@ -368,28 +406,44 @@ LinearTransformLayerOpenCLNeuralNetworkMachineLearningRudesheim >> weightsRows [
 ]
 
 { #category : 'converting' }
-LinearTransformLayerOpenCLNeuralNetworkMachineLearningRudesheim >> withUpdatedWeightsRows: aTLinearTransformLayerNeuralNetworkMachineLearningRudesheim
-learningRate: aRateFloat [
+LinearTransformLayerOpenCLNeuralNetworkMachineLearningRudesheim >> withUpdatedWeightsRows: aLinearTransformLayerOpenCLNeuralNetworkMachineLearningRudesheim
+stepFunction: aTStepFunctionNeuralNetworkMachineLearningRudesheim [
+	"Builds the updated layer entirely on the device: the new weights and biases are
+	computed by the StepFunction's kernel straight from this layer's buffers (x) and
+	aLinearTransformLayerOpenCLNeuralNetworkMachineLearningRudesheim's buffers (d, the
+	gradient layer backward: answered). Nothing is read back to the host. This layer and
+	the gradient layer are left untouched; the caller releases the superseded ones."
 	|
-		adjust
+		cl
+		steppedWeightsBuffer
+		steppedBiasesBuffer
 	|
 
-	adjust :=
-	[ :left :right |
-		left - ( aRateFloat * right ).
-	].
+	cl := Rudesheim MachineLearning NeuralNetwork OpenCL.
+
+	steppedWeightsBuffer :=
+		cl
+			newBufferSteppedBy:	aTStepFunctionNeuralNetworkMachineLearningRudesheim
+			weights:	self weightsBuffer
+			gradients:	aLinearTransformLayerOpenCLNeuralNetworkMachineLearningRudesheim weightsBuffer
+			count:	rows * columns.
+
+	steppedBiasesBuffer :=
+	[
+		cl
+			newBufferSteppedBy:	aTStepFunctionNeuralNetworkMachineLearningRudesheim
+			weights:	self biasesBuffer
+			gradients:	aLinearTransformLayerOpenCLNeuralNetworkMachineLearningRudesheim biasesBuffer
+			count:	rows.
+	]
+		ifCurtailed:
+		[
+			steppedWeightsBuffer release.
+		].
 
 	^ self species
-		weightsRows:
-		(
-			self weightsRows
-				with:	aTLinearTransformLayerNeuralNetworkMachineLearningRudesheim weightsRows
-				collect:	adjust
-		)
-		biases:
-		(
-			adjust
-				value:	self biases
-				value:	aTLinearTransformLayerNeuralNetworkMachineLearningRudesheim biases
-		).
+		rows:	rows
+		columns:	columns
+		weightsBuffer:	steppedWeightsBuffer
+		biasesBuffer:	steppedBiasesBuffer.
 ]
